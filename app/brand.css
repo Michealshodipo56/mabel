@@ -1,0 +1,10 @@
+/* Stable artwork sizing — prevent mobile stretching/cropping. */
+.oj-brand-link{display:flex;align-items:center;flex:0 0 auto;width:clamp(158px,17vw,238px);max-width:55vw;min-width:0}
+.oj-brand-image{display:block;width:100%;height:auto;aspect-ratio:600 / 155;object-fit:contain;object-position:left center}
+.oj-footer-brand{min-width:0;max-width:100%;overflow:visible}
+.oj-footer-logo{display:block;width:min(260px,100%);height:auto;aspect-ratio:600 / 155;object-fit:contain;object-position:left center}
+.site-footer .footer-grid{min-width:0}
+.site-footer .footer-grid>div{min-width:0}
+.site-footer .footer-grid a,.site-footer .footer-grid span,.site-footer .footer-grid p{overflow-wrap:anywhere}
+@media(max-width:760px){.oj-brand-link{width:170px;max-width:calc(100vw - 126px)}.header-inner{min-width:0;gap:15px}.oj-footer-logo{width:min(240px,100%)}}
+@media(max-width:440px){.oj-brand-link{width:152px}.site-footer .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px}.site-footer .footer-grid>div:first-child{grid-column:1/-1}.site-footer .footer-grid>div:last-child{grid-column:1/-1}.site-footer .footer-intro{gap:10px}.site-footer .footer-intro h2{font-size:clamp(48px,12vw,70px)}}
