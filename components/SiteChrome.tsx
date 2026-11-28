@@ -6,7 +6,7 @@ import {ArrowUpRight,Menu,X} from 'lucide-react';
 
 function Brand({footer=false}:{footer?:boolean}){
  return <Link href="/" className={'oj-wordmark '+(footer?'oj-wordmark-footer':'oj-wordmark-header')} aria-label="OJUEWA Beauty Atelier home">
-  <img className="oj-wordmark-icon" src="/ojuewa-mark.svg" width={50} height={50} alt="" aria-hidden="true"/>
+  <img className="oj-wordmark-icon" src="/ojuewa-mirror-mark.svg" width={50} height={50} alt="" aria-hidden="true"/>
   <span className="oj-wordmark-type"><strong>OJUEWA</strong><small>BEAUTY ATELIER</small></span>
  </Link>;
 }

@@ -16,7 +16,7 @@ return <div className="atelier-site">
 </section>
 
 <section className="at-manifesto" id="discover">
- <MotionIn className="at-manifesto-mark"><span>THE OJUEWA POINT OF VIEW</span><BeautyAccent kind="brush" className="at-beauty-mark" /></MotionIn>
+ <MotionIn className="at-manifesto-mark"><span>THE OJUEWA POINT OF VIEW</span><img src="/atelier-mirror.svg" alt="" aria-hidden="true" className="at-beauty-mark" /></MotionIn>
  <MotionIn><h2>We don’t do<br/><em>ordinary</em> beauty<span className="at-period">.</span></h2></MotionIn>
  <div className="at-manifesto-bottom"><span>01 / THE MANIFESTO</span><MotionIn><p>Your face, your mood, your occasion. Makeup, hair, nails and care, made personal. Beauty isn’t a template. It’s a language—and you get to write it.</p></MotionIn></div>
 </section>

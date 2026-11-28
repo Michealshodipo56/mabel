@@ -111,3 +111,6 @@
 .at-sticker-emblem{width:26px;height:26px;margin:6px auto 0;color:#402132}
 @media(max-width:760px){.at-appointment-decor{width:300px;height:300px;right:-45px;top:65px}}
 @media(prefers-reduced-motion:reduce){.at-beauty-mark,.at-appointment-decor{animation:none!important}}
+
+/* Quiet atelier mirror replaces decorative brush illustration. */
+.at-manifesto-mark .at-beauty-mark{display:block;width:clamp(62px,8vw,106px);height:auto;aspect-ratio:5/6;object-fit:contain;transform:none;animation:none;flex:none}
