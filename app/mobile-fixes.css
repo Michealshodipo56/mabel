@@ -1,0 +1,50 @@
+/* Interior pages use a solid contrast header; homepage retains photo overlay. */
+.site-header-interior{background:#291825;color:#F8EFE6}
+.site-header-interior .header-inner{min-width:0}
+.site-header-interior .oj-wordmark-type strong{color:#F8EFE6}
+.site-header-interior .oj-wordmark-type small{color:#D6AB72}
+.site-header-interior .menu-toggle{color:#F8EFE6;border-color:#ffffff82}
+@media(max-width:760px){.site-header-interior .nav{background:#291825}}
+/* Protect actual viewport instead of allowing child min-content widths to grow it. */
+html,body{max-width:100%;overflow-x:clip}
+main,.inner-page,.inner-page .page-header,.bb-shell,.bb-shell form,.bb-layout,.bb-layout>div,.bb-choices,.bb-choice,.bb-choice-content,.bb-summary,.bb-summary-items,.bb-step-panel,.bb-review,.sc-menu,.sc-category,.sc-grid,.sc-card{min-width:0;max-width:100%}
+.inner-page .page-header{grid-template-columns:minmax(0,1fr) minmax(0,280px)}
+.inner-page .page-header h1{max-width:100%;overflow-wrap:normal}
+.bb-layout{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.bb-choice{width:100%;grid-template-columns:88px 34px minmax(0,1fr) minmax(0,auto)}
+.bb-choice-content strong,.bb-choice-content small,.bb-choice-price,.bb-summary-items span,.bb-note,.bb-summary p,.bb-review span{overflow-wrap:anywhere}
+.bb-summary{width:100%;box-sizing:border-box;overflow:hidden}
+.bb-summary-items>div{grid-template-columns:minmax(0,1fr) minmax(0,auto) 25px}
+.bb-total{min-width:0;flex-wrap:wrap}.bb-total strong{overflow-wrap:anywhere}
+.bb-summary .bb-dark{max-width:100%;white-space:normal;min-width:0}
+.bb-step-panel,.bb-fields,.bb-fields label,.bb-fields input,.bb-fields textarea{min-width:0;max-width:100%}
+.sc-category{grid-template-columns:minmax(0,33%) minmax(0,1fr)}
+@media(max-width:920px){
+ .inner-page .page-header{grid-template-columns:minmax(0,1fr)}
+ .bb-layout{grid-template-columns:minmax(0,1fr)}
+ .sc-category{grid-template-columns:minmax(0,1fr)}
+ .bb-summary{position:static}
+}
+@media(max-width:600px){
+ .inner-page{width:100%;padding:130px 5% 65px}
+ .inner-page .page-header{width:100%;margin-bottom:42px;gap:0}
+ .inner-page .page-header h1{font-size:clamp(46px,11.4vw,66px);line-height:.95;letter-spacing:-.055em;margin:30px 0 22px;overflow-wrap:break-word}
+ .inner-page .page-header p{font-size:13px;line-height:1.75;max-width:100%}
+ .bb-shell{width:100%;padding:25px 12px}
+ .bb-title h2,.bb-step-panel h2{font-size:clamp(43px,10vw,62px);line-height:.95}
+ .bb-choice{grid-template-columns:64px 24px minmax(0,1fr);gap:9px;padding:11px 4px}
+ .bb-choice:hover,.bb-choice.chosen{padding-left:4px}
+ .bb-choice-image{width:64px;height:80px}
+ .bb-choice-control{height:24px;width:24px}
+ .bb-choice-content strong{font-size:clamp(22px,6vw,30px);line-height:1.05}
+ .bb-choice-content small{font-size:11px}
+ .bb-choice-price{font-size:10px;white-space:normal}
+ .bb-summary{padding:25px 18px}
+ .bb-summary h3{font-size:clamp(35px,10vw,52px)}
+ .bb-progress{flex-wrap:wrap}
+ .bb-progress span{font-size:8px;letter-spacing:.08em}
+ .bb-fields{grid-template-columns:minmax(0,1fr)}
+ .bb-buttons{flex-wrap:wrap}
+ .bb-buttons .bb-dark{max-width:100%}
+ .sc-grid{grid-template-columns:minmax(0,1fr)}
+}

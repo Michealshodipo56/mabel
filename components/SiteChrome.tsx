@@ -13,7 +13,7 @@ function Brand({footer=false}:{footer?:boolean}){
 export function Header(){
  const [open,setOpen]=useState(false);
  const path=usePathname();
- return <header className="site-header"><div className="header-inner">
+ return <header className={path==='/'?"site-header":"site-header site-header-interior"}><div className="header-inner">
  <div onClick={()=>setOpen(false)}><Brand/></div>
  <nav aria-label="Main navigation" className={open?'nav open':'nav'}>{[['/','Home'],['/services','Services'],['/gallery','Our Work'],['/about','Our Story'],['/contact','Contact']].map(([href,label])=><Link key={href} href={href} className={path===href?'active':''} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="nav-mobile-book" href="/book" onClick={()=>setOpen(false)}>Book appointment ↗</Link></nav>
  <Link className="nav-book" href="/book">BOOK AN APPOINTMENT <ArrowUpRight size={16}/></Link>
