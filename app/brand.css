@@ -1,10 +1,33 @@
-/* Stable artwork sizing — prevent mobile stretching/cropping. */
-.oj-brand-link{display:flex;align-items:center;flex:0 0 auto;width:clamp(158px,17vw,238px);max-width:55vw;min-width:0}
-.oj-brand-image{display:block;width:100%;height:auto;aspect-ratio:600 / 155;object-fit:contain;object-position:left center}
-.oj-footer-brand{min-width:0;max-width:100%;overflow:visible}
-.oj-footer-logo{display:block;width:min(260px,100%);height:auto;aspect-ratio:600 / 155;object-fit:contain;object-position:left center}
+/* Compact, accessible OJUEWA brand lockup. Never scale a wide illustration in mobile navigation/footer. */
+.oj-wordmark{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:12px;max-width:100%;min-width:0;width:max-content;text-decoration:none;overflow:visible}
+.oj-wordmark .oj-wordmark-icon{display:block;flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px;max-width:46px!important;max-height:46px!important;aspect-ratio:1;object-fit:contain}
+.oj-wordmark .oj-wordmark-type{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;line-height:1;opacity:1!important}
+.oj-wordmark-type strong{font:500 31px/0.88 'Cormorant Garamond',Georgia,serif;letter-spacing:.075em;white-space:nowrap;color:#F8EFE6}
+.oj-wordmark .oj-wordmark-type small{font:700 8px/1.1 'DM Sans',Arial,sans-serif;letter-spacing:.19em;color:#D6AB72;white-space:nowrap}
+.site-header .oj-wordmark{flex-shrink:0}
+.site-footer .footer-grid .oj-footer-brand{min-width:0;max-width:100%;align-items:flex-start}
+.site-footer .footer-grid .oj-wordmark{opacity:1!important;font-size:inherit;line-height:1}
+.site-footer .footer-grid .oj-wordmark-type{opacity:1!important}
 .site-footer .footer-grid{min-width:0}
 .site-footer .footer-grid>div{min-width:0}
-.site-footer .footer-grid a,.site-footer .footer-grid span,.site-footer .footer-grid p{overflow-wrap:anywhere}
-@media(max-width:760px){.oj-brand-link{width:170px;max-width:calc(100vw - 126px)}.header-inner{min-width:0;gap:15px}.oj-footer-logo{width:min(240px,100%)}}
-@media(max-width:440px){.oj-brand-link{width:152px}.site-footer .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px}.site-footer .footer-grid>div:first-child{grid-column:1/-1}.site-footer .footer-grid>div:last-child{grid-column:1/-1}.site-footer .footer-intro{gap:10px}.site-footer .footer-intro h2{font-size:clamp(48px,12vw,70px)}}
+.site-footer .footer-grid a:not(.oj-wordmark),.site-footer .footer-grid p,.site-footer .footer-grid span:not(.oj-wordmark-type){overflow-wrap:anywhere}
+@media(max-width:760px){
+ .site-header .header-inner{gap:12px;min-width:0}
+ .oj-wordmark-header{gap:8px}
+ .oj-wordmark-header .oj-wordmark-icon{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px;max-width:38px!important;max-height:38px!important}
+ .oj-wordmark-header .oj-wordmark-type strong{font-size:26px}
+ .oj-wordmark-header .oj-wordmark-type small{font-size:7px;letter-spacing:.13em}
+ .site-footer .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ .site-footer .footer-grid>div:first-child{grid-column:1 / -1}
+ .site-footer .footer-grid>div:last-child{grid-column:1 / -1}
+ .site-footer .oj-wordmark-footer .oj-wordmark-icon{flex-basis:44px!important;width:44px!important;height:44px!important;min-width:44px;max-width:44px!important;max-height:44px!important}
+ .site-footer .oj-wordmark-footer .oj-wordmark-type strong{font-size:31px}
+ .site-footer .footer-intro{gap:12px}
+ .site-footer .footer-intro h2{font-size:clamp(46px,11vw,74px)}
+}
+@media(max-width:380px){
+ .oj-wordmark-header .oj-wordmark-icon{flex-basis:33px!important;width:33px!important;height:33px!important;min-width:33px;max-width:33px!important;max-height:33px!important}
+ .oj-wordmark-header .oj-wordmark-type strong{font-size:22px}
+ .oj-wordmark-header .oj-wordmark-type small{font-size:6px}
+ .oj-wordmark-header{gap:7px}
+}
