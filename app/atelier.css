@@ -114,3 +114,7 @@
 
 /* Quiet atelier mirror replaces decorative brush illustration. */
 .at-manifesto-mark .at-beauty-mark{display:block;width:clamp(62px,8vw,106px);height:auto;aspect-ratio:5/6;object-fit:contain;transform:none;animation:none;flex:none}
+
+/* Keep longer service-specific hero words legible without changing the editorial layout. */
+.at-hero-headline .at-hero-word.is-long{font-size:clamp(65px,10.2vw,185px)}
+@media(max-width:700px){.at-hero-headline .at-hero-word.is-long{font-size:clamp(52px,11vw,85px)}}
