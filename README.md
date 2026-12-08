@@ -13,10 +13,10 @@ Visit http://localhost:3000.
 
 ## Features
 - Editorial homepage and responsive navigation
-- Makeup, hair, nails and pedicure service explorer
+- Makeup, hair, nails, lashes and pedicure service explorer
 - Gallery with category filters
 - Interactive mirror comparison demonstration (not a real client transformation)
 - Appointment request and contact forms
 
 ## Important
-Portfolio photography is illustrative, not verified OJUEWA client work. Appointment requests are not confirmed bookings. Add verified business information and arrange durable data storage and notification delivery before production use.
+Portfolio and service photography is illustrative Pexels reference photography, not verified OJUEWA client work. Hero and service imagery show the actual kinds of treatments offered, without implying the pictured artists are OJUEWA staff. Appointment requests are not confirmed bookings. Add verified business information and arrange durable data storage and notification delivery before production use.
