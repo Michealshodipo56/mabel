@@ -12,7 +12,7 @@ return <div className="atelier-site">
  <div className="at-hero-grain" aria-hidden="true"/>
  <div className="at-hero-top"><span>INDEPENDENT BEAUTY ATELIER</span><span className="at-top-index">NIGERIA &nbsp; / &nbsp; EST. IN ARTISTRY</span></div>
  <BeautyHero/>
- <div className="at-hero-footer"><span>NOT A NEW FACE. A NEW FEELING.</span><a href="#discover" aria-label="Explore the atelier">SCROLL TO DISCOVER <ArrowDownRight size={19}/></a><span>01 — 06</span></div>
+ <div className="at-hero-footer"><span>MAKEUP · HAIR · NAILS · LASHES · PEDICURE</span><a href="#discover" aria-label="Explore the atelier">SCROLL TO DISCOVER <ArrowDownRight size={19}/></a><span>01 — 06</span></div>
 </section>
 
 <section className="at-manifesto" id="discover">
