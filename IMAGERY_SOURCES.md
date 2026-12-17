@@ -8,7 +8,23 @@ The **“ART IS YOU”** editorial image is intentionally preserved in `app/page
 
 **Source and license:** [Pexels License](https://www.pexels.com/license/) (commercial use permitted, with limitations). Review specific photo pages before production use. Pexels imagery may not imply the photographer or pictured person endorses this business.
 
-## Image references
+
+## Homepage lookbook and routine previews
+
+These reference photographs depict real beauty looks and techniques. They are editorial inspiration, not OJUEWA client work.
+
+| Surface | Credits |
+| --- | --- |
+| The Everyday Glow | [Close-Up Shot of an Afro-Haired Woman](https://www.pexels.com/photo/7827006/) |
+| The Luxe Updo | [Bride Getting Ready with Elegant Hairdo](https://www.pexels.com/photo/37472879/) |
+| The Polished Detail | [Elegant Hand with Pink Nail Art and Gold Ring, Salim Da](https://www.pexels.com/photo/34885844/) |
+| Makeup routine | [Applying cosmetic product to a client](https://www.pexels.com/photo/6953622/) |
+| Hair routine | [Stylist curling hair](https://www.pexels.com/photo/28863315/) |
+| Nail routine | [Manicure in a salon](https://www.pexels.com/photo/6135695/) |
+| Pedicure routine | [Professional pedicure](https://www.pexels.com/photo/34930123/) |
+| Lash routine | [Cosmetic lash application](https://www.pexels.com/photo/5128233/) |
+
+## Other image references
 
 ### Hero campaign
 

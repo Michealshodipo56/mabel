@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, Paintbrush, Scissors, Eye, Flower2, Pipette, ChevronLeft, ChevronRight, Play, Pause, Sparkles } from 'lucide-react';
 import { services } from '@/lib/data';
 
@@ -49,12 +50,138 @@ export function ServiceLab(){
     <div key={service.name} className="be-service-story"><h3>{service.intro}</h3><p>{service.description}</p><Link href={'/services/'+service.id}>Explore {service.id}<ArrowRight/></Link></div></div>
   </section>
 }
-export function DetailRows(){return <div className="be-rows">{services.map((s,i)=>{const Icon=icons[i];return <Link key={s.id} href={'/services/'+s.id}><span><Icon/></span>{s.name}<ChevronRight/></Link>})}</div>}
-const looks=[['glow','The Everyday Glow','makeup'],['updo','The Luxe Updo','hair'],['polish','The Polished Detail','nails']];
+const statements = [
+  'A curated beauty experience that celebrates your unique features, style, and story.',
+  'Soft glam or a statement look, with the details that make it yours.',
+  'From the first brushstroke to the finishing touch, we make time for the little things.',
+  'Come for the occasion or make an ordinary day feel a little more like you.',
+];
+
+export function ManifestoCopy() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  const next = () => setIndex(current => (current + 1) % statements.length);
+
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(motion.matches);
+    sync();
+    motion.addEventListener('change', sync);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || reduced || !visible) return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) next();
+    }, 5200);
+    const onVisibility = () => { if (!document.hidden) next(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [index, paused, reduced, visible]);
+
+  const label = reduced ? 'Next beauty statement' : paused ? 'Resume changing beauty statements' : 'Pause changing beauty statements';
+  return <div className="be-manifesto-copy" ref={container}>
+    <div className="be-statements" aria-live={reduced ? 'polite' : 'off'}>
+      {statements.map((statement, i) => <p key={statement} aria-hidden={i !== index} className={i === index ? 'current' : undefined}>{statement}</p>)}
+    </div>
+    <div className="be-statement-controls">
+      <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / 04</span>
+      <button type="button" aria-label={label} onClick={reduced ? next : () => setPaused(value => !value)}>
+        {reduced ? <ChevronRight/> : paused ? <Play/> : <Pause/>}
+      </button>
+    </div>
+  </div>;
+}
+
+const pexels = (id:number, width:number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+
+const routines: Record<string, { id:number; caption:string }> = {
+  makeup: { id:6953622, caption:'Applying the base' },
+  hair: { id:28863315, caption:'Shaping the style' },
+  nails: { id:6135695, caption:'Applying the polish' },
+  pedicure: { id:34930123, caption:'Pedicure care' },
+  lashes: { id:5128233, caption:'Applying lashes' },
+};
+
+export function DetailRows() {
+  const [active, setActive] = useState<string | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  const point = useRef({x:0, y:0});
+  const positionCard = () => {
+    frame.current = 0;
+    const element = card.current;
+    if (!element) return;
+    const {x,y} = point.current;
+    const width = 172;
+    const height = 144;
+    const gap = 14;
+    const safe = 10;
+    const left = Math.max(safe, Math.min(window.innerWidth - width - safe, x + width + gap > window.innerWidth ? x - width - gap : x + gap));
+    const top = Math.max(safe, Math.min(window.innerHeight - height - safe, y + height + gap > window.innerHeight ? y - height - gap : y + gap));
+    element.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  };
+  useEffect(() => {
+    const hide = () => setActive(null);
+    window.addEventListener('blur', hide);
+    window.addEventListener('scroll', hide, { passive:true });
+    return () => {
+      window.removeEventListener('blur', hide);
+      window.removeEventListener('scroll', hide);
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
+  function follow(event:PointerEvent, id:string) {
+    if (event.pointerType !== 'mouse' || !matchMedia('(any-hover: hover)').matches) return;
+    point.current = {x:event.clientX,y:event.clientY};
+    if (active !== id) setActive(id);
+    if (!frame.current) frame.current = requestAnimationFrame(positionCard);
+  }
+  const routine = active ? routines[active] : null;
+  return <div className="be-rows">
+    {services.map((service, i) => {
+      const Icon = icons[i];
+      return <Link key={service.id} href={'/services/'+service.id}
+        onPointerEnter={event => follow(event, service.id)}
+        onPointerMove={event => follow(event, service.id)}
+        onPointerLeave={() => setActive(null)}>
+        <span><Icon/></span>{service.name}<ChevronRight/>
+      </Link>;
+    })}
+    {routine && createPortal(
+      <div className="be-routine-preview" ref={element => { card.current = element; if (element) positionCard(); }} aria-hidden="true">
+        <div key={routine.id} className="be-routine-card">
+          <img src={pexels(routine.id, 440)} alt="" draggable={false}/>
+          <span>{routine.caption}</span>
+        </div>
+      </div>, document.body)}
+  </div>;
+}
+
+const looks = [
+  [7827006,'The Everyday Glow','makeup'],
+  [37472879,'The Luxe Updo','hair'],
+  [34885844,'The Polished Detail','nails'],
+] as const;
+
 export function Lookbook(){
   const [start,setStart]=useState(0);
   return <section className="be-gallery be-panel"><small className="be-rule">Inspiration</small>
-    <div className="be-gallery-head"><h2>Looks to<br/><em>luxe for:</em></h2><div className="be-actions">{[-1,1].map(dir=><button key={dir} className="be-round" aria-label={dir<0?'Previous look':'Next look'} onClick={()=>setStart((start+dir+looks.length)%looks.length)}>{dir<0?<ChevronLeft/>:<ChevronRight/>}</button>)}</div></div>
-    <div className="be-prints">{looks.map((_,i)=>{const [img,title,id]=looks[(i+start)%looks.length];return <Link key={i} href={'/services/'+id}><img key={img} src={photo(img)} alt="" loading="lazy"/><span>{title}</span><ArrowRight/></Link>})}</div>
+    <div className="be-gallery-head"><h2>Looks to<br/><em>luxe for:</em></h2><div className="be-actions">{[-1,1].map(dir=><button key={dir} className="be-round" aria-label={dir<0?'Previous look':'Next look'} onClick={()=>setStart(current=>(current+dir+looks.length)%looks.length)}>{dir<0?<ChevronLeft/>:<ChevronRight/>}</button>)}</div></div>
+    <div className="be-prints" aria-live="polite">{looks.map((_,i)=>{const [img,title,id]=looks[(i+start)%looks.length];return <Link key={i} href={'/services/'+id}><img key={img} src={pexels(img, 900)} width={900} height={830} alt="" loading="lazy"/><span>{title}</span><ArrowRight/></Link>})}</div>
   </section>
 }

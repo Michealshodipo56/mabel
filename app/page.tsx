@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Flower } from 'lucide-react';
-import { Hero, ServiceLab, DetailRows, Lookbook } from '@/components/Editorial';
+import { Hero, ServiceLab, DetailRows, Lookbook, ManifestoCopy } from '@/components/Editorial';
 import './editorial.css';
 
 export default function Home() {
@@ -8,7 +8,7 @@ export default function Home() {
     <Hero />
     <section className="be-manifesto be-panel">
       <h2>We don’t do<br/><em>ordinary</em> beauty.</h2>
-      <p>A curated beauty experience that celebrates your unique features, style, and story.</p>
+      <ManifestoCopy />
       <Flower className="be-flower" aria-hidden="true"/>
     </section>
     <ServiceLab />
