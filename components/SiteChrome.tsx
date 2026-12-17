@@ -6,8 +6,8 @@ import {ArrowUpRight,Menu,X,MessageCircle,Mail,CalendarDays} from 'lucide-react'
 
 function Brand({footer=false}:{footer?:boolean}){
  return <Link href="/" className={'oj-wordmark '+(footer?'oj-wordmark-footer':'oj-wordmark-header')} aria-label="OJUEWA Beauty Atelier home">
-  <img className="oj-wordmark-icon" src="/ojuewa-mirror-mark.svg" width={50} height={50} alt="" aria-hidden="true"/>
-  <span className="oj-wordmark-type"><strong>OJUEWA</strong><small>BEAUTY ATELIER</small></span>
+  <img className="oj-wordmark-icon" src="/ojuewa-oj-mark.svg" width={50} height={50} alt="" aria-hidden="true"/>
+  <span className="oj-wordmark-type"><img className="oj-wordmark-name" src="/ojuewa-oj-wordmark.svg" width={818} height={137} alt="" aria-hidden="true"/><small>BEAUTY ATELIER</small></span>
  </Link>;
 }
 export function Header(){
