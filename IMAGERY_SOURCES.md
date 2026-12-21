@@ -85,3 +85,20 @@ When provided with consent, replace these reference assets with:
 - Accurate pricing, hours, and verified contact information
 
 Avoid mislabeling stock photography as before-and-after customer results. All booking requests need verified business notification delivery before claiming complete operational readiness.
+
+## Beauty in Focus homepage
+
+This homepage uses real Pexels photography as editorial illustration, not AI-generated imagery or OJUEWA client, staff, or studio photos. Local WebP derivatives are under `public/beauty-in-focus`.
+
+| Asset | Photo |
+| --- | --- |
+| Hero powder study | [Powder above Makeup Brushes by Enes Beydilli](https://www.pexels.com/photo/powder-above-makeup-brushes-22605374/) |
+| Makeup | [33951059](https://www.pexels.com/photo/33951059/) |
+| Hair | [36441633](https://www.pexels.com/photo/36441633/) |
+| Nails | [6135695](https://www.pexels.com/photo/6135695/) |
+| Lashes | [5128235](https://www.pexels.com/photo/5128235/) |
+| Pedicure | [34930101](https://www.pexels.com/photo/34930101/) |
+| Approach | [32954998](https://www.pexels.com/photo/32954998/) |
+| The occasion | [29986900](https://www.pexels.com/photo/29986900/) |
+| Updo | [37472879](https://www.pexels.com/photo/37472879/) |
+| The finish | [34885844](https://www.pexels.com/photo/34885844/) |

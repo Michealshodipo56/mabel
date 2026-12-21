@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useState} from 'react';
-import {ArrowUpRight,Menu,X,MessageCircle,Mail,CalendarDays} from 'lucide-react';
+import {ArrowUpRight,Menu,X} from 'lucide-react';
 
 function Brand({footer=false}:{footer?:boolean}){
  return <Link href="/" className={'oj-wordmark '+(footer?'oj-wordmark-footer':'oj-wordmark-header')} aria-label="OJUEWA Beauty Atelier home">
@@ -13,7 +13,7 @@ function Brand({footer=false}:{footer?:boolean}){
 export function Header(){
  const [open,setOpen]=useState(false);
  const path=usePathname();
- return <header className={path==='/'?"site-header":"site-header site-header-interior"}><div className="header-inner">
+ return <header className={path==='/'?"site-header oj-focus-header":"site-header site-header-interior"}><div className="header-inner">
  <div onClick={()=>setOpen(false)}><Brand/></div>
  <nav aria-label="Main navigation" className={open?'nav open':'nav'}>{[['/','Home'],['/services','Services'],['/gallery','Our Work'],['/about','Our Story'],['/contact','Contact']].map(([href,label])=><Link key={href} href={href} className={path===href?'active':''} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="nav-mobile-book" href="/book" onClick={()=>setOpen(false)}>Book appointment ↗</Link></nav>
  <Link className="nav-book" href="/book">BOOK AN APPOINTMENT <ArrowUpRight size={16}/></Link>
@@ -22,13 +22,17 @@ export function Header(){
 }
 export function Footer(){
  const path=usePathname();
- if(path==='/') return <footer className="be-footer">
-   <div className="be-footer-nav"><h2>Beauty is in<br/><em>the details.</em></h2>
-     <nav aria-label="Studio"><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/gallery">Gallery</Link></nav>
-     <nav aria-label="Appointments"><Link href="/contact">Contact</Link><Link href="/book">Appointments</Link></nav>
-     <div className="be-social"><a href="https://wa.me/2349027506846" aria-label="WhatsApp"><MessageCircle/></a><Link href="/contact" aria-label="Send an enquiry"><Mail/></Link><Link href="/book" aria-label="Book a session"><CalendarDays/></Link></div></div>
-   <div className="be-footer-base"><Brand footer/><small>© {new Date().getFullYear()} OJUEWA Beauty Atelier. All rights reserved.</small></div>
- </footer>;
+ if(path==='/') return <footer className="oj-focus-footer">
+    <div className="oj-wrap">
+      <div className="oj-footer-line">
+        <Brand footer/>
+        <nav aria-label="Explore OJUEWA"><Link href="/services">Services</Link><Link href="/gallery">Gallery</Link><Link href="/about">Our story</Link><Link href="/contact">Contact</Link></nav>
+        <a className="oj-footer-contact" href="https://wa.me/2349027506846">WhatsApp <ArrowUpRight size={16}/></a>
+      </div>
+      <div className="oj-footer-wall" aria-hidden="true">OJUEWA</div>
+      <div className="oj-footer-end"><span>© {new Date().getFullYear()} OJUEWA Beauty Atelier</span><Link href="/book">Book an appointment <ArrowUpRight size={14}/></Link></div>
+    </div>
+  </footer>;
  return <footer className="site-footer">
   <div className="footer-intro"><div><span className="eyebrow">THE BEAUTY ATELIER</span><h2>Beauty is in<br/><em>the details.</em></h2></div><Link href="/book" aria-label="Book appointment" className="footer-circle"><ArrowUpRight size={30}/></Link></div>
   <div className="footer-grid">
