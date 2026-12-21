@@ -146,15 +146,16 @@
 @media(max-width:700px){.oj-hero h1{font-size:clamp(53px,15.7vw,107px)}}
 
 /* Studio spread: the photograph opens horizontally as it enters view. */
+main:has(> .oj-edit){overflow:clip}
 .oj-craft{background:#fbf4ea;padding:clamp(52px,7.4vw,106px) 0}
 .oj-craft-mast,.oj-craft-frame figcaption,.oj-visit-card-head{display:flex;align-items:center;justify-content:space-between;gap:11px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
 .oj-craft-mast{border-top:1px solid var(--oj-wine);padding-top:13px;color:var(--oj-wine)}
-.oj-craft-heading{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:clamp(25px,3.4vw,48px) 0 clamp(24px,3vw,42px)}
+.oj-craft-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:clamp(25px,3.4vw,48px) 0 clamp(24px,3vw,42px)}
 .oj-craft-heading h2{font-size:clamp(63px,8.1vw,120px);line-height:.91}
 .oj-craft-heading p{margin:0;max-width:175px;line-height:1.5;font-size:14px}
 .oj-craft-spread{display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:0}
 .oj-craft-frame{min-width:0}
-.oj-craft-photo{overflow:hidden;aspect-ratio:1.78;background:#a88077}
+.oj-craft-photo{overflow:clip;aspect-ratio:1.78;background:#a88077}
 .oj-craft-photo img{width:100%;height:100%;object-fit:cover;object-position:center 43%}
 .oj-craft-frame figcaption{padding:11px 0;border-bottom:1px solid var(--oj-line);color:var(--oj-wine)}
 .oj-craft-note{background:#eee0d3;border:1px solid var(--oj-line);border-left:0;margin-top:clamp(18px,4vw,58px);padding:clamp(24px,3vw,46px);display:grid;gap:22px}
