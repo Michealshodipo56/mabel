@@ -18,7 +18,7 @@ export default function Home() {
         <div className="oj-hero-grid oj-wrap">
           <div className="oj-hero-copy">
             <div className="oj-label"><Asterisk size={16} aria-hidden="true"/> The Beauty Edit / No. 01</div>
-            <h1 id="oj-headline">Beauty<br/>in <em>focus.</em></h1>
+            <h1 id="oj-headline">Beauty<br/>{' '}in <em>focus.</em></h1>
             <p>Makeup, hair and the details that make a look feel like yours.</p>
             <Link className="oj-button" href="/book">Book an appointment <ArrowUpRight size={19}/></Link>
           </div>
