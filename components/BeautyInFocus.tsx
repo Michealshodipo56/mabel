@@ -79,3 +79,37 @@ export function EditorialMotion() {
   }, []);
   return null;
 }
+
+export function AppointmentCard() {
+  const [selected, setSelected] = useState<(typeof feature)[number] | null>(null);
+  return (
+    <section className="oj-visit" aria-labelledby="oj-visit-title">
+      <div className="oj-wrap oj-visit-grid">
+        <div className="oj-visit-intro" data-oj-reveal>
+          <span className="oj-label">05 / Book a visit</span>
+          <h2 id="oj-visit-title">See you<br/> <em>in the studio.</em></h2>
+          <p>Have something in mind? Start with a service and tell us what you’re looking for.</p>
+          <Link href="/contact" className="oj-text-link">Ask us a question <ArrowUpRight size={16}/></Link>
+        </div>
+        <div className="oj-visit-card" data-oj-reveal>
+          <div className="oj-visit-card-head"><span>OJUEWA / APPOINTMENTS</span><span>01 — START HERE</span></div>
+          <div className="oj-visit-card-body">
+            <h3>What are you booking?</h3>
+            <div className="oj-visit-choices" role="group" aria-label="Choose a service for your appointment">
+              {feature.map(item => (
+                <button type="button" key={item.id} aria-pressed={selected?.id === item.id}
+                  onClick={() => setSelected(selected?.id === item.id ? null : item)}>{item.name}</button>
+              ))}
+            </div>
+          </div>
+          <div className="oj-visit-card-foot">
+            <Link className="oj-button" href={selected ? '/book?service=' + selected.id : '/book'}>
+              <span key={selected?.id ?? 'all'} className="oj-visit-cta-label">{selected ? 'Book ' + selected.name.toLowerCase() : 'Continue to booking'}</span><ArrowUpRight size={19}/>
+            </Link>
+            <p>You’ll request a time on the next page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

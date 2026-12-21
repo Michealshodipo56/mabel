@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Asterisk } from 'lucide-react';
-import { BeautyIndex, EditorialMotion } from '@/components/BeautyInFocus';
+import { BeautyIndex, EditorialMotion, AppointmentCard } from '@/components/BeautyInFocus';
 import './beauty-in-focus.css';
 
 const notes = [
@@ -46,19 +46,27 @@ export default function Home() {
 
       <BeautyIndex />
 
-      <section className="oj-ritual" aria-labelledby="oj-ritual-title">
-        <div className="oj-ritual-grid oj-wrap">
-          <figure data-oj-reveal>
-            <img src="/beauty-in-focus/ritual.webp" alt="Close-up of hands carefully parting a woman's hair" width="680" height="860" loading="lazy"/>
-            <figcaption>Fig. 02 / The craft behind the chair</figcaption>
-          </figure>
-          <div className="oj-ritual-copy" data-oj-reveal>
-            <div className="oj-label"><Asterisk size={16} aria-hidden="true"/> 03 / The OJUEWA approach</div>
-            <h2 id="oj-ritual-title">The art is in<br/> <em>the details.</em></h2>
-            <p>A clean part. A polished edge. A shade that looks like you. The little things are what make a look feel right.</p>
-            <Link href="/about" className="oj-text-link">Get to know OJUEWA <ArrowUpRight size={16}/></Link>
+      <section className="oj-craft" aria-labelledby="oj-craft-title">
+        <div className="oj-wrap">
+          <div className="oj-craft-mast"><span>03 / In the studio</span><span>OJUEWA STUDIO NOTES</span></div>
+          <div className="oj-craft-heading">
+            <h2 id="oj-craft-title">Before the <em>mirror.</em></h2>
+            <p>A closer look at the work behind a finished style.</p>
           </div>
-          <span className="oj-ritual-number" aria-hidden="true">03</span>
+          <div className="oj-craft-spread">
+            <figure className="oj-craft-frame">
+              <div className="oj-craft-photo">
+                <img src="/beauty-in-focus/ritual.webp" alt="A stylist working on a client's hair" width="680" height="860" loading="lazy"/>
+              </div>
+              <figcaption><span>FRAME 01</span><span>Hair styling in progress</span></figcaption>
+            </figure>
+            <div className="oj-craft-note" data-oj-reveal>
+              <Asterisk size={24} aria-hidden="true"/>
+              <div><span className="oj-label">The consultation</span><h3>Bring a reference.<br/>Make it your own.</h3></div>
+              <p>A photo, an outfit or just an occasion is enough to start. Tell us what you like and what you’d rather avoid.</p>
+              <Link href="/about" className="oj-text-link">Meet OJUEWA <ArrowUpRight size={16}/></Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -76,13 +84,7 @@ export default function Home() {
         <p className="oj-photo-credit">Editorial inspiration photography. Images do not depict OJUEWA client work.</p>
       </section>
 
-      <section className="oj-last" aria-labelledby="oj-last-title"><div className="oj-wrap oj-last-inner" data-oj-reveal>
-        <div className="oj-label"><Asterisk size={16} aria-hidden="true"/> 05 / Your appointment</div>
-        <h2 id="oj-last-title">A little time<br/> <em>for yourself.</em></h2>
-        <p>Tell us what you have in mind and request a time with the studio.</p>
-        <Link className="oj-button" href="/book">Find your appointment <ArrowUpRight size={19}/></Link>
-        <Link className="oj-text-link" href="/contact">Ask a question <ArrowUpRight size={15}/></Link>
-      </div></section>
+      <AppointmentCard />
     </div>
   );
 }
