@@ -55,6 +55,8 @@ These reference photographs depict real beauty looks and techniques. They are ed
 - [Pexels photo 34930127](https://www.pexels.com/photo/34930127/) — https://images.pexels.com/photos/34930127/pexels-photo-34930127.jpeg
 - [Pexels photo 7446922](https://www.pexels.com/photo/7446922/) — https://images.pexels.com/photos/7446922/pexels-photo-7446922.jpeg
 
+The ten original Gallery images now use local WebP derivatives at `public/work/01.webp` through `10.webp`, in the same order as the sources above. The subjects, titles and reference-only status are unchanged.
+
 ### Treatment catalogue
 
 - [Pexels photo 6953622](https://www.pexels.com/photo/6953622/) — https://images.pexels.com/photos/6953622/pexels-photo-6953622.jpeg

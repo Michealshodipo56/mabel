@@ -15,8 +15,7 @@ export function Header(){
  const path=usePathname();
  return <header className={path==='/'?"site-header oj-focus-header":"site-header site-header-interior"}><div className="header-inner">
  <div onClick={()=>setOpen(false)}><Brand/></div>
- <nav aria-label="Main navigation" className={open?'nav open':'nav'}>{[['/','Home'],['/services','Services'],['/gallery','Our Work'],['/about','Our Story'],['/contact','Contact']].map(([href,label])=><Link key={href} href={href} className={path===href?'active':''} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="nav-mobile-book" href="/book" onClick={()=>setOpen(false)}>Book appointment ↗</Link></nav>
- <Link className="nav-book" href="/book">BOOK AN APPOINTMENT <ArrowUpRight size={16}/></Link>
+ <nav aria-label="Main navigation" className={open?'nav open':'nav'}>{[['/','Home'],['/gallery','Our Work'],['/about','Our Story'],['/contact','Contact']].map(([href,label])=><Link key={href} href={href} className={path===href?'active':''} aria-current={path===href?'page':undefined} onClick={()=>setOpen(false)}>{label}</Link>)}</nav>
  <button type="button" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} className="menu-toggle" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
  </div></header>;
 }
@@ -26,19 +25,19 @@ export function Footer(){
     <div className="oj-wrap">
       <div className="oj-footer-line">
         <Brand footer/>
-        <nav aria-label="Explore OJUEWA"><Link href="/services">Services</Link><Link href="/gallery">Gallery</Link><Link href="/about">Our story</Link><Link href="/contact">Contact</Link></nav>
+        <nav aria-label="Explore OJUEWA"><Link href="/gallery">Our Work</Link><Link href="/about">Our story</Link><Link href="/contact">Contact</Link></nav>
         <a className="oj-footer-contact" href="https://wa.me/2349027506846">WhatsApp <ArrowUpRight size={16}/></a>
       </div>
       <div className="oj-footer-wall" aria-hidden="true">OJUEWA</div>
-      <div className="oj-footer-end"><span>© {new Date().getFullYear()} OJUEWA Beauty Atelier</span><Link href="/book">Book an appointment <ArrowUpRight size={14}/></Link></div>
+      <div className="oj-footer-end"><span>© {new Date().getFullYear()} OJUEWA Beauty Atelier</span><Link href="/contact">Get in touch <ArrowUpRight size={14}/></Link></div>
     </div>
   </footer>;
  return <footer className="site-footer">
-  <div className="footer-intro"><div><span className="eyebrow">THE BEAUTY ATELIER</span><h2>Beauty is in<br/><em>the details.</em></h2></div><Link href="/book" aria-label="Book appointment" className="footer-circle"><ArrowUpRight size={30}/></Link></div>
+  <div className="footer-intro"><div><span className="eyebrow">THE BEAUTY ATELIER</span><h2>Beauty is in<br/><em>the details.</em></h2></div><Link href="/contact" aria-label="Contact the studio" className="footer-circle"><ArrowUpRight size={30}/></Link></div>
   <div className="footer-grid">
    <div className="oj-footer-brand"><Brand footer/><p>Beauty, considered. Artistry, celebrated.</p></div>
-   <div><b>EXPLORE</b><Link href="/services">Our Services</Link><Link href="/gallery">The Gallery</Link><Link href="/about">Our Story</Link></div>
-   <div><b>VISIT</b><Link href="/book">Book an Appointment</Link><Link href="/contact">Get in Touch</Link><span>Based in Nigeria</span></div>
+   <div><b>EXPLORE</b><Link href="/gallery">Our Work</Link><Link href="/about">Our Story</Link></div>
+   <div><b>VISIT</b><Link href="/contact">Get in Touch</Link><a href="https://wa.me/2349027506846" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><span>Based in Nigeria</span></div>
    <div><b>FOLLOW ALONG</b><span>Social links coming soon.</span></div>
   </div>
   <div className="footer-bottom"><span>© {new Date().getFullYear()} OJUEWA</span><span>MADE WITH INTENTION</span></div>

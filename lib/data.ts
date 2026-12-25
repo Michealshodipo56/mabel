@@ -8,14 +8,14 @@ export const services:Service[]=[
 ];
 /** Editorial visual references, not client results or services performed by OJUEWA. */
 export const gallery=[
-{id:"01",title:"Bridal Makeup in Progress",category:"makeup",image:"https://images.pexels.com/photos/33951059/pexels-photo-33951059.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"02",title:"The Hair Studio",category:"hair",image:"https://images.pexels.com/photos/14615063/pexels-photo-14615063.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"03",title:"The Manicure Finish",category:"nails",image:"https://images.pexels.com/photos/34930161/pexels-photo-34930161.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"04",title:"Lash Artistry",category:"lashes",image:"https://images.pexels.com/photos/5128235/pexels-photo-5128235.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"05",title:"Precision Pedicure",category:"pedicure",image:"https://images.pexels.com/photos/34930101/pexels-photo-34930101.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"06",title:"Bridal Eye Detail",category:"makeup",image:"https://images.pexels.com/photos/29986900/pexels-photo-29986900.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"07",title:"Extensions and Styling",category:"hair",image:"https://images.pexels.com/photos/20853654/pexels-photo-20853654.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"08",title:"Polish in Progress",category:"nails",image:"https://images.pexels.com/photos/6135696/pexels-photo-6135696.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"09",title:"Foot Care Details",category:"pedicure",image:"https://images.pexels.com/photos/34930127/pexels-photo-34930127.jpeg?auto=compress&cs=tinysrgb&w=1100"},
-{id:"10",title:"Lash Extension Session",category:"lashes",image:"https://images.pexels.com/photos/7446922/pexels-photo-7446922.jpeg?auto=compress&cs=tinysrgb&w=1100"}
+{id:"01",title:"Bridal Makeup in Progress",category:"makeup",image:"/work/01.webp"},
+{id:"02",title:"The Hair Studio",category:"hair",image:"/work/02.webp"},
+{id:"03",title:"The Manicure Finish",category:"nails",image:"/work/03.webp"},
+{id:"04",title:"Lash Artistry",category:"lashes",image:"/work/04.webp"},
+{id:"05",title:"Precision Pedicure",category:"pedicure",image:"/work/05.webp"},
+{id:"06",title:"Bridal Eye Detail",category:"makeup",image:"/work/06.webp"},
+{id:"07",title:"Extensions and Styling",category:"hair",image:"/work/07.webp"},
+{id:"08",title:"Polish in Progress",category:"nails",image:"/work/08.webp"},
+{id:"09",title:"Foot Care Details",category:"pedicure",image:"/work/09.webp"},
+{id:"10",title:"Lash Extension Session",category:"lashes",image:"/work/10.webp"}
 ];

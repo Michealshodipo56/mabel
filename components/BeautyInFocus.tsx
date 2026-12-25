@@ -55,7 +55,7 @@ export function BeautyIndex() {
             </div>
             <div className="oj-index-info">
               <div aria-live="polite"><h3>{service.name}</h3><p>{service.description}</p></div>
-              <Link className="oj-button" href={'/book?service='+item.id}>Book {item.name.toLowerCase()} <ArrowUpRight size={16}/></Link>
+              <Link className="oj-button" href={'/gallery?category='+item.id}>Explore {item.name.toLowerCase()} <ArrowUpRight size={16}/></Link>
             </div>
           </div>
         </div>
@@ -80,22 +80,22 @@ export function EditorialMotion() {
   return null;
 }
 
-export function AppointmentCard() {
+export function StudioContactCard() {
   const [selected, setSelected] = useState<(typeof feature)[number] | null>(null);
   return (
     <section className="oj-visit" aria-labelledby="oj-visit-title">
       <div className="oj-wrap oj-visit-grid">
         <div className="oj-visit-intro" data-oj-reveal>
-          <span className="oj-label">05 / Book a visit</span>
+          <span className="oj-label">05 / Get in touch</span>
           <h2 id="oj-visit-title">See you<br/> <em>in the studio.</em></h2>
           <p>Have something in mind? Start with a service and tell us what you’re looking for.</p>
           <Link href="/contact" className="oj-text-link">Ask us a question <ArrowUpRight size={16}/></Link>
         </div>
         <div className="oj-visit-card" data-oj-reveal>
-          <div className="oj-visit-card-head"><span>OJUEWA / APPOINTMENTS</span><span>01 — START HERE</span></div>
+          <div className="oj-visit-card-head"><span>OJUEWA / INQUIRIES</span><span>01 — START HERE</span></div>
           <div className="oj-visit-card-body">
-            <h3>What are you booking?</h3>
-            <div className="oj-visit-choices" role="group" aria-label="Choose a service for your appointment">
+            <h3>What interests you?</h3>
+            <div className="oj-visit-choices" role="group" aria-label="Choose a beauty interest">
               {feature.map(item => (
                 <button type="button" key={item.id} aria-pressed={selected?.id === item.id}
                   onClick={() => setSelected(selected?.id === item.id ? null : item)}>{item.name}</button>
@@ -103,10 +103,10 @@ export function AppointmentCard() {
             </div>
           </div>
           <div className="oj-visit-card-foot">
-            <Link className="oj-button" href={selected ? '/book?service=' + selected.id : '/book'}>
-              <span key={selected?.id ?? 'all'} className="oj-visit-cta-label">{selected ? 'Book ' + selected.name.toLowerCase() : 'Continue to booking'}</span><ArrowUpRight size={19}/>
+            <Link className="oj-button" href={selected ? '/contact?service=' + selected.id : '/contact'}>
+              <span key={selected?.id ?? 'all'} className="oj-visit-cta-label">{selected ? 'Ask about ' + selected.name.toLowerCase() : 'Contact the studio'}</span><ArrowUpRight size={19}/>
             </Link>
-            <p>You’ll request a time on the next page.</p>
+            <p>Tell us about the look you have in mind.</p>
           </div>
         </div>
       </div>

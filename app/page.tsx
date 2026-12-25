@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Asterisk } from 'lucide-react';
-import { BeautyIndex, EditorialMotion, AppointmentCard } from '@/components/BeautyInFocus';
+import { BeautyIndex, EditorialMotion, StudioContactCard } from '@/components/BeautyInFocus';
 import './beauty-in-focus.css';
 
 const notes = [
@@ -20,20 +20,20 @@ export default function Home() {
             <div className="oj-label"><Asterisk size={16} aria-hidden="true"/> The Beauty Edit / No. 01</div>
             <h1 id="oj-headline">Beauty<br/>{' '}in <em>focus.</em></h1>
             <p>Makeup, hair and the details that make a look feel like yours.</p>
-            <Link className="oj-button" href="/book">Book an appointment <ArrowUpRight size={19}/></Link>
+            <Link className="oj-button" href="/gallery">Explore our work <ArrowUpRight size={19}/></Link>
           </div>
           <figure className="oj-cover">
             <div className="oj-cover-heading"><span><Asterisk size={14} aria-hidden="true"/> The Beauty Desk</span><span>Contact sheet / 001</span></div>
             <div className="oj-contact-sheet">
-              <Link className="oj-sheet-cell oj-sheet-main" href="/services/makeup">
+              <Link className="oj-sheet-cell oj-sheet-main" href="/gallery?category=makeup">
                 <img src="/beauty-in-focus/hero.webp" alt="Makeup brushes caught in a cloud of powder" width="733" height="1100" fetchPriority="high"/>
                 <span className="oj-sheet-label"><b>01</b> Makeup <ArrowUpRight size={15}/></span>
               </Link>
-              <Link className="oj-sheet-cell" href="/services/nails">
+              <Link className="oj-sheet-cell" href="/gallery?category=nails">
                 <img src="/beauty-in-focus/nails.webp" alt="Red polish being applied during a manicure" width="650" height="950"/>
                 <span className="oj-sheet-label"><b>02</b> Nails <ArrowUpRight size={15}/></span>
               </Link>
-              <Link className="oj-sheet-cell" href="/services/lashes">
+              <Link className="oj-sheet-cell" href="/gallery?category=lashes">
                 <img src="/beauty-in-focus/lashes.webp" alt="Close-up detail of a lash treatment" width="650" height="950"/>
                 <span className="oj-sheet-label"><b>03</b> Lashes <ArrowUpRight size={15}/></span>
               </Link>
@@ -76,7 +76,7 @@ export default function Home() {
           <Link href="/gallery" className="oj-text-link">Explore the gallery <ArrowUpRight size={16}/></Link>
         </div>
         <div className="oj-note-grid">
-          {notes.map((note, i) => <Link className="oj-note" href={'/services/'+note.category} key={note.image} data-oj-reveal>
+          {notes.map((note, i) => <Link className="oj-note" href={'/gallery?category='+note.category} key={note.image} data-oj-reveal>
             <div className="oj-note-img"><img src={'/beauty-in-focus/'+note.image+'.webp'} alt={note.alt} width="480" height="550" loading="lazy" style={{objectPosition:note.position}}/></div>
             <div className="oj-note-info"><span>0{i+1}</span><h3>{note.title}</h3><ArrowUpRight size={20}/></div>
           </Link>)}
@@ -84,7 +84,7 @@ export default function Home() {
         <p className="oj-photo-credit">Editorial inspiration photography. Images do not depict OJUEWA client work.</p>
       </section>
 
-      <AppointmentCard />
+      <StudioContactCard />
     </div>
   );
 }
