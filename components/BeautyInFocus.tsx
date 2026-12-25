@@ -5,7 +5,7 @@ import {
   createContext, useCallback, useContext, useEffect, useRef, useState,
   type CSSProperties, type ReactNode,
 } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, Pause, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { services } from '@/lib/data';
 
 const feature = [
@@ -254,7 +254,7 @@ export function StudioContactCard() {
         <Link href="/contact" className="oj-text-link">Ask us a question <ArrowUpRight size={16}/></Link>
         <div className="oj-inquiry-seal" aria-hidden="true">
           <svg className="oj-seal-ring oj-ambient" viewBox="0 0 120 120"><defs><path id="oj-seal-circle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" strokeWidth=".7"/><text fill="currentColor" fontSize="9.3" letterSpacing="2.5"><textPath href="#oj-seal-circle">THE BEAUTY ATELIER • OJUEWA • </textPath></text></svg>
-          <Asterisk size={37}/>
+          <img className="oj-seal-mark" src="/ojuewa-oj-mark.svg" width={37} height={37} alt=""/>
         </div>
       </div>
       <div className="oj-inquiry-ticket" data-oj-reveal>
