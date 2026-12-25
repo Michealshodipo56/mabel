@@ -28,7 +28,7 @@ export function Footer(){
         <nav aria-label="Explore OJUEWA"><Link href="/gallery">Our Work</Link><Link href="/about">Our story</Link><Link href="/contact">Contact</Link></nav>
         <a className="oj-footer-contact" href="https://wa.me/2349027506846">WhatsApp <ArrowUpRight size={16}/></a>
       </div>
-      <div className="oj-footer-wall" aria-hidden="true">OJUEWA</div>
+      <div className="oj-footer-wall" aria-hidden="true" data-oj-reveal>{"OJUEWA".split("").map((letter,index)=><span key={index}>{letter}</span>)}</div>
       <div className="oj-footer-end"><span>© {new Date().getFullYear()} OJUEWA Beauty Atelier</span><Link href="/contact">Get in touch <ArrowUpRight size={14}/></Link></div>
     </div>
   </footer>;

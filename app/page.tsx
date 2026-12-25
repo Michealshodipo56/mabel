@@ -1,19 +1,13 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Asterisk } from 'lucide-react';
-import { BeautyIndex, EditorialMotion, StudioContactCard } from '@/components/BeautyInFocus';
+import { BeautyIndex, EditorialMotion, EditorialStage, LookbookStrip, MotionToggle, StudioContactCard } from '@/components/BeautyInFocus';
 import './beauty-in-focus.css';
-
-const notes = [
-  { image: 'occasion', title: 'For the occasion', category: 'makeup', alt: 'A makeup artist applying bright eyeshadow', position: '57% center' },
-  { image: 'updo', title: 'The art of the updo', category: 'hair', alt: 'An elegant updo pinned with white flowers', position: '50% 44%' },
-  { image: 'finish', title: 'The finishing touch', category: 'nails', alt: 'Pink nail art and a gold ring against a dark backdrop', position: '50% 55%' },
-];
 
 export default function Home() {
   return (
-    <div className="oj-edit">
+    <EditorialStage>
       <EditorialMotion />
-      <section className="oj-hero" aria-labelledby="oj-headline">
+      <section className="oj-hero" aria-labelledby="oj-headline" data-oj-ambient>
         <div className="oj-hero-meta oj-wrap"><span>Independent beauty atelier</span><span>Makeup · Hair · Nails · Lashes · Pedicure</span></div>
         <div className="oj-hero-grid oj-wrap">
           <div className="oj-hero-copy">
@@ -41,50 +35,45 @@ export default function Home() {
             <figcaption><span>Fig. 01 <b> / </b> Studies in texture</span><span>Tap a frame to explore</span></figcaption>
           </figure>
         </div>
-        <div className="oj-hero-end oj-wrap"><a href="#beauty-index">Explore the studio <ArrowDown size={14}/></a><span>01 — THE COVER</span></div>
+        <div className="oj-hero-end oj-wrap"><a href="#beauty-index">Explore the studio <ArrowDown size={14}/></a><MotionToggle/><span>01 — THE COVER</span></div>
       </section>
 
       <BeautyIndex />
 
-      <section className="oj-craft" aria-labelledby="oj-craft-title">
+      <section className="oj-making" aria-labelledby="oj-craft-title" data-oj-ambient>
         <div className="oj-wrap">
-          <div className="oj-craft-mast"><span>03 / In the studio</span><span>OJUEWA STUDIO NOTES</span></div>
-          <div className="oj-craft-heading">
-            <h2 id="oj-craft-title">Before the <em>mirror.</em></h2>
-            <p>A closer look at the work behind a finished style.</p>
-          </div>
-          <div className="oj-craft-spread">
-            <figure className="oj-craft-frame">
-              <div className="oj-craft-photo">
-                <img src="/beauty-in-focus/ritual.webp" alt="A stylist working on a client's hair" width="680" height="860" loading="lazy"/>
-              </div>
-              <figcaption><span>FRAME 01</span><span>Hair styling in progress</span></figcaption>
-            </figure>
-            <div className="oj-craft-note" data-oj-reveal>
-              <Asterisk size={24} aria-hidden="true"/>
-              <div><span className="oj-label">The consultation</span><h3>Bring a reference.<br/>Make it your own.</h3></div>
-              <p>A photo, an outfit or just an occasion is enough to start. Tell us what you like and what you’d rather avoid.</p>
-              <Link href="/about" className="oj-text-link">Meet OJUEWA <ArrowUpRight size={16}/></Link>
+          <div className="oj-making-mast"><span className="oj-label">03 / In the studio</span><span>THE ART BEHIND THE LOOK</span></div>
+          <div className="oj-making-spread">
+            <div className="oj-making-scene" data-oj-reveal>
+              <figure className="oj-making-primary">
+                <div><img src="/beauty-in-focus/ritual.webp" alt="A stylist carefully working on a client's hair" width="680" height="860" loading="lazy"/></div>
+                <figcaption>01 / THE HANDS BEHIND THE LOOK</figcaption>
+              </figure>
+              <figure className="oj-making-print oj-making-print-top oj-ambient">
+                <img src="/work/10.webp" alt="Close detail of a lash extension session" width="340" height="280" loading="lazy"/>
+                <figcaption>02 / PRECISION</figcaption>
+              </figure>
+              <figure className="oj-making-print oj-making-print-bottom oj-ambient">
+                <img src="/work/09.webp" alt="Foot care performed with attention to detail" width="340" height="280" loading="lazy"/>
+                <figcaption>03 / CARE</figcaption>
+              </figure>
+              <span className="oj-making-folio" aria-hidden="true">STUDIO NOTES / 003</span>
+            </div>
+            <div className="oj-making-copy" data-oj-reveal>
+              <div className="oj-label"><Asterisk size={16}/> THE CONSULTATION</div>
+              <h2 id="oj-craft-title">Before<br/>the <em>mirror.</em></h2>
+              <p>A finished look begins with the little decisions, the texture, the lines, the details and the person sitting in the chair.</p>
+              <div className="oj-making-index"><span><b>01</b> Listen.</span><span><b>02</b> Shape.</span><span><b>03</b> Refine.</span></div>
+              <Link href="/about" className="oj-text-link">Meet OJUEWA <ArrowUpRight size={17}/></Link>
+              <small>Editorial reference photography, not OJUEWA staff or client images.</small>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="oj-notes oj-wrap" aria-labelledby="oj-notes-title">
-        <div className="oj-notes-head" data-oj-reveal>
-          <div><div className="oj-label">04 / The lookbook</div><h2 id="oj-notes-title">Notes on <em>beauty.</em></h2></div>
-          <Link href="/gallery" className="oj-text-link">Explore the gallery <ArrowUpRight size={16}/></Link>
-        </div>
-        <div className="oj-note-grid">
-          {notes.map((note, i) => <Link className="oj-note" href={'/gallery?category='+note.category} key={note.image} data-oj-reveal>
-            <div className="oj-note-img"><img src={'/beauty-in-focus/'+note.image+'.webp'} alt={note.alt} width="480" height="550" loading="lazy" style={{objectPosition:note.position}}/></div>
-            <div className="oj-note-info"><span>0{i+1}</span><h3>{note.title}</h3><ArrowUpRight size={20}/></div>
-          </Link>)}
-        </div>
-        <p className="oj-photo-credit">Editorial inspiration photography. Images do not depict OJUEWA client work.</p>
-      </section>
+      <LookbookStrip />
 
       <StudioContactCard />
-    </div>
+    </EditorialStage>
   );
 }
